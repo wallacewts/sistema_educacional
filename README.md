@@ -100,7 +100,7 @@ git clone https://github.com/wallacewts/sistema_educacional.git
 Entre na pasta criada pelo Git:
 
 ```bash
-cd SEU_REPOSITORIO
+cd sistema_educacional
 ```
 
 Confirme que os principais arquivos estão presentes:
