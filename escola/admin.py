@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Aluno, Curso
+from .models import Aluno, Curso, Produto
 
 
 @admin.register(Aluno)
@@ -13,3 +13,9 @@ class CursoAdmin(admin.ModelAdmin):
   list_display = ("titulo", "descricao")
   search_fields = ("titulo",)
   filter_horizontal = ("alunos",)
+
+
+@admin.register(Produto)
+class ProdutoAdmin(admin.ModelAdmin):
+  list_display = ("nome", "preco", "validade")
+  search_fields = ("nome",)

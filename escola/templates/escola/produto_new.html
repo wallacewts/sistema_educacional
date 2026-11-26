@@ -1,0 +1,90 @@
+{% extends "escola/base.html" %}
+
+{% block title %}Novo produto | Sistema Educacional{% endblock %}
+
+{% block extra_head %}
+<style>
+  .form-produto p {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .form-produto input,
+  .form-produto textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font: inherit;
+  }
+
+  .form-produto .errorlist {
+    color: #c5221f;
+    margin: 0;
+    padding-left: 18px;
+  }
+
+  .form-produto button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    background: #174ea6;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .form-produto button:hover {
+    background: #123d82;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+  <h1>Cadastrar produto</h1>
+  <p>Preencha os dados abaixo para registrar um novo produto.</p>
+
+  <form method="post" class="form-produto" novalidate>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Salvar</button>
+  </form>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  (function () {
+    const formatador = new Intl.NumberFormat("pt-BR", {
+      style: "currency",
+      currency: "BRL",
+    });
+
+    function aplicarMascara(input) {
+      const digitos = input.value.replace(/\D/g, "");
+
+      if (!digitos) {
+        input.value = "";
+        return;
+      }
+
+      input.value = formatador.format(Number(digitos) / 100);
+    }
+
+    document.querySelectorAll('[data-mascara="dinheiro"]').forEach(function (input) {
+      input.addEventListener("input", function () {
+        aplicarMascara(input);
+      });
+
+      // Formata o valor que volta preenchido quando o formulário tem erros.
+      if (input.value) {
+        const valor = input.value.includes(",")
+          ? input.value
+          : Number(input.value).toFixed(2);
+        input.value = valor;
+        aplicarMascara(input);
+      }
+    });
+  })();
+</script>
+{% endblock %}

@@ -1,4 +1,7 @@
-from django.shortcuts import render
+from django.contrib import messages
+from django.shortcuts import redirect, render
+
+from .forms import ProdutoForm
 from .models import Aluno, Curso
 
 def home(request):
@@ -21,4 +24,22 @@ def listar_cursos(request):
       request,
       "escola/cursos.html",
       {"cursos": cursos}
+  )
+
+
+def produto_new(request):
+  if request.method == "POST":
+    form = ProdutoForm(request.POST)
+
+    if form.is_valid():
+      produto = form.save()
+      messages.success(request, f"Produto \"{produto.nome}\" cadastrado com sucesso.")
+      return redirect("produto_new")
+  else:
+    form = ProdutoForm()
+
+  return render(
+      request,
+      "escola/produto_new.html",
+      {"form": form}
   )
