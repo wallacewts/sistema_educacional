@@ -1,5 +1,7 @@
 from django.contrib import messages
 from django.shortcuts import redirect, render
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
 
 from .forms import ProdutoForm
 from .models import Aluno, Curso
@@ -43,3 +45,14 @@ def produto_new(request):
       "escola/produto_new.html",
       {"form": form}
   )
+
+
+USUARIOS = [
+  {"nome": "Carlos", "email": "carlos@email.com"},
+  {"nome": "João", "email": "joao@email.com"},
+]
+
+
+@api_view(["GET"])
+def listar_usuarios(request):
+  return Response({"usuarios": USUARIOS})
